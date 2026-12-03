@@ -1,5 +1,7 @@
 // playground.js: practice functions and objects.
 // show() prints a result on the page and in the Console.
+console.log(percent(1,2));
+console.log(isPASS(60));
 const out = document.querySelector("#out");
  
 function show(label, value) {
