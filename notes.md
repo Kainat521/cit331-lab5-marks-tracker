@@ -31,3 +31,8 @@ Using `[...records]` creates a shallow copy before calling `.sort()`, because `.
 ## Validation
 
 Anchors (`^` and `$`) ensure the entire string matches the course code format from start to finish; without `^`, extra invalid characters at the beginning like `123CIT331` would still match the pattern inside the string.
+## Storage and security
+
+1. The hostile record did not appear because `loadRecords` filters every item through `isValidRecord`, which uses `validateRecord` to reject any course code that does not match `^[A-Z]{3,4}\d{3}$`.
+2. Validating on load (`isValidRecord`) stopped the bad data from ever entering the `records` array, while `textContent` ensures any text rendered into the DOM is treated as plain text rather than executable HTML.
+3. Client-side validation is never enough on its own because anyone can bypass browser scripts or edit `localStorage` and network requests directly, so a server must always re-validate incoming data.
