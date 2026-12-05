@@ -25,3 +25,6 @@ Function declarations (`function percent`) are hoisted completely so they can be
 3. `??` (nullish coalescing) is better than `||` when valid values like `0` or `""` should be kept, since `||` treats all falsy values as missing.
 4. `JSON.parse` produced a `SyntaxError`.
 5. `JSON.stringify` converts JavaScript objects/arrays into a JSON string for storage, and `JSON.parse` converts that string back into usable JavaScript objects when loading.
+## Sorting
+
+Using `[...records]` creates a shallow copy before calling `.sort()`, because `.sort()` mutates arrays in place and would otherwise reorder the original `records` data array when changing the view.
