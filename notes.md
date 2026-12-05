@@ -1,11 +1,22 @@
-## Predictions (Task 1)
- 
-| Line | My prediction | Actual |
-|------|---------------|--------|
-| C1 | ... | ... |
-| C2 | ... | ... |
-| C3 | ... | ... |
-| C4 | ... | ... |
-| C5 | ... | ... |
-| Order of D1 to D5 | ... | ... |
+
+# Marks Tracker
+
+A small JavaScript application that records assessment marks.
+
+Built for CIT331 Web Technologies, Lab 5.
+
+## Pages
+
+- Tracker (index.html)
+- Playground (playground.html)
+- Array analysis (analysis.html)
+- Bug hunt (debug.html)
+
+## Technologies
+
+HTML5, CSS3 and JavaScript. No frameworks.
+
+## Author
+
+Kainat Qadri, F24L-0025
 
