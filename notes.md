@@ -36,3 +36,17 @@ Anchors (`^` and `$`) ensure the entire string matches the course code format fr
 1. The hostile record did not appear because `loadRecords` filters every item through `isValidRecord`, which uses `validateRecord` to reject any course code that does not match `^[A-Z]{3,4}\d{3}$`.
 2. Validating on load (`isValidRecord`) stopped the bad data from ever entering the `records` array, while `textContent` ensures any text rendered into the DOM is treated as plain text rather than executable HTML.
 3. Client-side validation is never enough on its own because anyone can bypass browser scripts or edit `localStorage` and network requests directly, so a server must always re-validate incoming data.
+## Bug log (Task 7)
+
+| # | Symptom (what I saw) | Cause | Fix |
+|---|----------------------|-------|-----|
+| 1 | `double(4)` returned `undefined` | Arrow function used `{}` braces without a `return` keyword | Removed braces: `const double = (n) => n * 2;` |
+| 2 | `sortNumbers` returned `[1, 10, 100, 9]` | Default `.sort()` compares numbers alphabetically as strings | Added numeric compare function: `.sort((a, b) => a - b)` |
+| 3 | `isPass(50)` returned `false` | Used `>` instead of `>=`, excluding an exact score of 50 | Changed condition to `percentage >= 50` |
+| 4 | `total([1, 2, 3])` returned `NaN` (`null` in JSON) | Loop used `i <= numbers.length`, reading `undefined` past the end | Changed loop condition to `i < numbers.length` |
+| 5 | `average([])` threw a TypeError | Calling `.reduce()` on an empty array with no initial value throws | Returned `0` when `numbers.length === 0` and passed `0` as initial value |
+| 6 | `removeId` returned all items with `id` overwritten to `1` | Used assignment `=` instead of strict inequality `!==` | Changed callback condition to `item.id !== id` |
+| 7 | `cheapNames` returned `undefined` | `.forEach()` returns `undefined` instead of a transformed array | Replaced `.forEach()` with `.map(i => i.name)` |
+| 8 | `withMarks` modified the original `record` object | `const copy = record` copied the reference instead of cloning | Used spread syntax: `return { ...record, obtained: marks };` |
+| 9 | `parseOrEmpty("not json")` threw a SyntaxError | `JSON.parse` throws an uncaught error on invalid JSON text | Wrapped `JSON.parse(text)` in `try/catch` and returned `[]` in `catch` |
+| 10 | `isCourseCode("CIT3315")` returned `true` | Regex lacked start `^` and end `$` anchors, matching substrings | Added anchors: `/^[A-Z]{3}\d{3}$/` |
