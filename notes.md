@@ -28,3 +28,6 @@ Function declarations (`function percent`) are hoisted completely so they can be
 ## Sorting
 
 Using `[...records]` creates a shallow copy before calling `.sort()`, because `.sort()` mutates arrays in place and would otherwise reorder the original `records` data array when changing the view.
+## Validation
+
+Anchors (`^` and `$`) ensure the entire string matches the course code format from start to finish; without `^`, extra invalid characters at the beginning like `123CIT331` would still match the pattern inside the string.
