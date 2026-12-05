@@ -1,22 +1,16 @@
 
-# Marks Tracker
+## Predictions (Task 1)
 
-A small JavaScript application that records assessment marks.
+| Line | My prediction | Actual |
+|------|---------------|--------|
+| C1 | 101 | 101 |
+| C2 | 102 | 102 |
+| C3 | 1 | 1 |
+| C4 | true | true |
+| C5 | false | false |
+| Order of D1 to D5 | D1, D2, D3, D5, D4 | D1, D2, D3, D5, D4 |
+## Hoisting
 
-Built for CIT331 Web Technologies, Lab 5.
+Uncaught ReferenceError: Cannot access 'isPass' before initialization
 
-## Pages
-
-- Tracker (index.html)
-- Playground (playground.html)
-- Array analysis (analysis.html)
-- Bug hunt (debug.html)
-
-## Technologies
-
-HTML5, CSS3 and JavaScript. No frameworks.
-
-## Author
-
-Kainat Qadri, F24L-0025
-
+Function declarations (`function percent`) are hoisted completely so they can be called before they appear in the code, whereas `const` arrow functions (`isPass`) remain in the Temporal Dead Zone until initialized.
